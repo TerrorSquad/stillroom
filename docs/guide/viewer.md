@@ -22,7 +22,8 @@ saves, searches or sends it. Downloads and imports have their camera data remove
 
 ## Animations
 
-GIF, animated WebP and animated PNG play while on screen; grids show the first frame. K pauses or plays, comma and
+GIF, animated WebP and animated PNG play while on screen; grids play them as **Play animations in grids** says
+([Appearance](appearance.md)). K pauses or plays, comma and
 full stop step a frame. When the system asks for less motion, animations start paused. A very large one shows as a
 still.
 
