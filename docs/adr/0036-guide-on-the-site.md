@@ -48,3 +48,7 @@ as editors such as Zed and VS Code do: a short card in the app after an update, 
   control still fails it; a label moved to another screen doesn't.
 - The metainfo's newest release is checked against the changelog's newest heading
   (`metainfo_releases_match_changelog`) instead of What's new's date.
+
+**Amended 2026-12-12:** the site moved to its own address, `https://mezzotint.goranninkovic.com/` (GitHub Pages custom
+domain; a DNS-only CNAME to `terrorsquad.github.io`). `site::PREFIX` and `tools/site.py`'s `BASE` name it; GitHub
+redirects the old `terrorsquad.github.io/mezzotint/` links, so builds already installed keep opening the guide.

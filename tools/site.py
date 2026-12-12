@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GUIDE = ROOT / "docs" / "guide"
 SITE = ROOT / "site"
-BASE = "https://terrorsquad.github.io/mezzotint/"
+BASE = "https://mezzotint.goranninkovic.com/"
 # What's new stops at the last release under an earlier name; those names are built from parts so this file doesn't
 # trip `no_old_names`
 FIRST_BEFORE = "0.1.1"
