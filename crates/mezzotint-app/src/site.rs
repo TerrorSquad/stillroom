@@ -6,7 +6,7 @@ use crate::app::MezzotintApp;
 use gpui_kit::App;
 
 /// Where the site lives (`pages.yml`): every address the window opens starts with it.
-pub const PREFIX: &str = "https://terrorsquad.github.io/mezzotint/";
+pub const PREFIX: &str = "https://mezzotint.goranninkovic.com/";
 
 /// The guide's pages, one per `docs/guide/<page>.md` (`guide_links_exist`).
 pub const GUIDE: &[&str] = &[
@@ -86,22 +86,22 @@ mod tests {
 
     #[test]
     fn site_prefix_pinned() {
-        assert_eq!(PREFIX, "https://terrorsquad.github.io/mezzotint/");
+        assert_eq!(PREFIX, "https://mezzotint.goranninkovic.com/");
         assert_eq!(
             url("viewer").as_deref(),
-            Some("https://terrorsquad.github.io/mezzotint/guide/viewer.html")
+            Some("https://mezzotint.goranninkovic.com/guide/viewer.html")
         );
         assert_eq!(
             url("index").as_deref(),
-            Some("https://terrorsquad.github.io/mezzotint/guide/")
+            Some("https://mezzotint.goranninkovic.com/guide/")
         );
         assert_eq!(
             url("whats-new#0.5.0").as_deref(),
-            Some("https://terrorsquad.github.io/mezzotint/whats-new.html#0.5.0")
+            Some("https://mezzotint.goranninkovic.com/whats-new.html#0.5.0")
         );
         assert_eq!(
             url("privacy#the-panic-key").as_deref(),
-            Some("https://terrorsquad.github.io/mezzotint/guide/privacy.html#the-panic-key")
+            Some("https://mezzotint.goranninkovic.com/guide/privacy.html#the-panic-key")
         );
         for bad in [
             "",

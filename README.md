@@ -9,7 +9,7 @@
 Browse, view, organise and download large image collections in a GPU-drawn window: no web view, no server, no
 account. Your library can be encrypted at rest. Written in Rust with [GPUI](https://www.gpui.rs).
 
-[Website](https://terrorsquad.github.io/mezzotint/) · [Guide](https://terrorsquad.github.io/mezzotint/guide/) ([source](docs/guide/index.md)) · [Install](#install) · [What it does](#what-it-does) · [Never](#what-mezzotint-will-never-do) ·
+[Website](https://mezzotint.goranninkovic.com/) · [Guide](https://mezzotint.goranninkovic.com/guide/) ([source](docs/guide/index.md)) · [Install](#install) · [What it does](#what-it-does) · [Never](#what-mezzotint-will-never-do) ·
 [Releases](https://github.com/TerrorSquad/mezzotint/releases/latest) · [Contributing](#contributing)
 
 ![Rust](https://img.shields.io/badge/rust-1.100-orange?logo=rust)
@@ -79,23 +79,30 @@ and building from source: [docs/install.md](docs/install.md).
 
 - **Big libraries, smooth.** Grids stay responsive at 50,000+ pictures: only visible rows are built, thumbnails
   decode off the UI thread, nearest first.
-- **Grids your way:** squares, each picture's own shape, or justified rows, remembered per gallery.
+- **Grids your way:** squares, each picture's own shape, or justified rows, remembered per gallery; animations play
+  in the grid under the pointer, and gallery covers can turn through each gallery's pictures.
 - **A viewer that gets out of the way:** fit, fill or 1:1, zoom at the cursor, swipe and pinch, a filmstrip, bars that
   fade, animated GIF, WebP and APNG, JPEG XL, two-page spreads (right to left too) and a vertical strip.
 - **Slideshows** of a gallery, several, everything or Starred, with fades or Ken Burns.
 - **Picture details:** camera and exposure, AI generation settings, a histogram; GPS only when you ask.
+- **Collages:** **Make collages…** lays a gallery's pictures out as new pictures (a grid, a mosaic, a scatter, a ring
+  or one picture repeated) in a new gallery beside it; **Make again** draws a new set from the same recipe.
+- **Upscale…** adds a copy of a picture two or four times as big, made on your computer.
 
   ![A gallery in justified rows: Hokusai's prints packed edge to edge](docs/screenshots/layouts.png)
 
 ### Organise and find
 
-- **Stars, ratings and colour labels,** tags on galleries and pictures, notes, covers, and your own picture order by
+- **Stars on galleries and pictures, ratings and colour labels,** tags on galleries and pictures, notes, covers, and your own picture order by
   dragging.
 - **Collections and smart folders** in the sidebar; rename, merge and split galleries.
 - **Search with fields** (`site:`, `-starred`, `w>2000`, `shape:portrait`, `rating:`, `tag:`), a filter bar that
   writes them for you, and saved searches.
 - **Search by look, offline:** a colour, plain words, a dropped picture or More like this; near-duplicates side by
-  side or overlaid.
+  side or overlaid, and **Keep all the bigger ones…** for every near pair at once.
+- **Library overview:** where the library came from, site by site, with each site's share, its watched galleries and
+  how downloading from it has gone lately; the largest galleries and growth month by month, each a click from its
+  galleries.
 - **Everything can be undone,** and what you set aside waits in the Trash for 30 days.
 
   ![The filter bar open over the Galleries grid, its chips written into the search](docs/screenshots/filter.png)
@@ -110,7 +117,7 @@ and building from source: [docs/install.md](docs/install.md).
 - **Problems in one place:** a **Needs attention** strip on Downloads, **Retry all**, a **History** of every address
   you worked with, and a **Log** of each download's requests, with a copy for bug reports that hides every address.
 - **Knows the software galleries run** (WordPress, Lychee, Piwigo), and a small TOML file teaches it another site,
-  written and tested in the window.
+  written and tested in the window. The **Sites** screen shows how each site is read and tries an address.
 - **A "Send to Mezzotint" bookmark** lists a page's galleries in the window; nothing is fetched until you click.
 - **Your rules for saving:** a speed limit and download hours, the smallest picture worth keeping, WebP and
   camera-data removal, similar pictures skipped, night retries, and a download archive so a picture you deleted is
@@ -128,6 +135,10 @@ More in [docs/downloading.md](docs/downloading.md) and [docs/sites.md](docs/site
 - **Auto-lock** after idle minutes, at sleep, or when the screen locks.
 - **Hidden galleries** shown nowhere until revealed, **Safe mode**, thumbnails blurred until hovered, and a window
   title that never says what you're looking at.
+- **Blur faces** in a gallery: found on your computer and hidden in thumbnails, the viewer and slideshows, blurred or
+  pixelated; the pictures themselves never change.
+- **Backups and a rebuild file:** a small sealed list of every gallery and where its pictures came from, to download
+  a lost library again.
 
   ![Settings, Security: the passphrase, encryption, Verify the library and the lock options](docs/screenshots/security.png)
 
@@ -137,20 +148,24 @@ More in [docs/downloading.md](docs/downloading.md) and [docs/sites.md](docs/site
   or a theme file of your own, imported from Zed too.
 - **Keyboard first:** a command palette (Ctrl+K) for every action, setting and gallery, and every key rebindable.
 - **Your toolbars, sidebar and start screen,** and a tray icon that keeps downloads going with the window closed.
+- **More than one library:** recent libraries on the start screen, and a library that moved found again with
+  **Find it…**.
 - **Plugins:** sandboxed WebAssembly picture actions, importers, exporters, sites and picture formats, each
   permission granted by hand ([docs/plugins.md](docs/plugins.md)); rules that act on each gallery as it arrives.
 - **`mezzotint-cli`** lists, searches, tags, exports and downloads without a window ([docs/cli.md](docs/cli.md)).
 
   ![The command palette over the Trash, listing actions and help topics as you type](docs/screenshots/palette.png)
 
-Help is built in (F1), searchable, and **Show me** points at the control a topic is about; `?` lists every key.
+F1 opens [the guide](https://mezzotint.goranninkovic.com/guide/) in your browser. The first start shows the defaults,
+first-time tips and tours point at the control they are about with **Show me**, and `?` lists every key.
 Settings and the environment variables: [docs/configuration.md](docs/configuration.md).
 
 ## What Mezzotint will never do
 
 - **Send anything about you.** No telemetry, no analytics, no crash reporter, no account.
 - **Ask the network by itself.** No request without your click, except the downloads and watched checks you set up.
-  The update check and the search-by-look model download are off until you turn them on.
+  The update check is off until you turn it on, and the models (search by look, face blur, upscale) download only
+  when you press their button. They run on your computer, on a few of its threads.
 - **Install or update itself.** Updates come from your package manager.
 - **Own your files.** Galleries are plain folders with a few small JSON files beside them; the index is a cache it
   can rebuild.
