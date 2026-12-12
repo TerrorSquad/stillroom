@@ -9,7 +9,9 @@
 # the tags shot tags a gallery and takes it back with Ctrl+Z; the smart shot opens a smart folder written by hand
 # with a few galleries' ratings and colour labels;
 # the Duplicates shot finds without choosing; the site-editor shot pastes a definition (xclip) and Tests it on the
-# fake site; the safe-mode shot turns Safe mode on over three galleries marked safe.
+# fake site; the safe-mode shot turns Safe mode on over three galleries marked safe; the collages shot opens Make
+# collages… from the palette over a gallery and shoots its preview without making any; the overview shot is Library
+# overview from the palette.
 # Downloads, Watching and the Find panel need state: the jobs and subscriptions are written by hand (made-up
 # example.org addresses, nothing is fetched for them), Find reads an organizer on the local fake site, and the
 # Sites section Tests an album on a second one answering as Piwigo.
@@ -320,6 +322,21 @@ for theme in light dark; do
   sleep 2
   at "${card[@]}"
   shot layouts 8
+  # Make collages… over that gallery, from the palette: the dialog and its preview of the first collage; Esc
+  # closes it with nothing made
+  xdotool key ctrl+k
+  sleep 1
+  xdotool type --delay 20 "make collages"
+  xdotool key Return
+  shot collages 5
+  xdotool key Escape
+  sleep 1
+  # Library overview from the palette: where the library came from (the demo's galleries all name one museum)
+  xdotool key ctrl+k
+  sleep 1
+  xdotool type --delay 20 "library overview"
+  xdotool key Return
+  shot overview 4
   stop
 done
 INNER
@@ -339,7 +356,7 @@ for f in "$out"/*-light.png "$out"/*-dark.png; do
   convert "$f" -strip -dither FloydSteinberg -colors 256 "PNG8:docs/screenshots/${name%-light}.png"
 done
 # site/img: the screens the site shows, WebP
-for name in galleries gallery viewer slideshow settings; do
+for name in galleries gallery viewer slideshow settings overview collages; do
   for t in light dark; do
     for s in "" @2x; do
       # quality 82, lower in steps until the file is under 250 KB (the site's budget per picture)
